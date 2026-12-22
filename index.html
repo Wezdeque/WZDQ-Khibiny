@@ -3,1989 +3,290 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#111423">
-  <meta name="description" content="Зимний выезд FLORA в Хибины, 24–29 января 2027. Кировск, BigWood, горы и программа с резидентами FLORA.">
-  <title>FLORA в Хибинах — 24–29 января 2027</title>
-
-  <style>
-    @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Onest:wght@400;500;600;700;800&display=swap');
-
-    /* ==========================================================================
-       1. ПЕРЕМЕННЫЕ И БАЗОВЫЕ НАСТРОЙКИ
-       ========================================================================== */
-    :root {
-      --ink: #f7f5f2;
-      --muted: #b9b9c4;
-      --bg: #10121d;
-      --panel: rgba(255, 255, 255, 0.065);
-      --line: rgba(255, 255, 255, 0.13);
-      --accent: #f4f1e9;
-      --violet: #f4f1e9;
-      --glow: rgba(222, 226, 237, 0.16);
-      --hero: url('khibiny-hero.png');
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--ink);
-      font-family: 'Onest', sans-serif;
-      line-height: 1.5;
-      transition: background 0.35s, color 0.35s;
-    }
-
-    body[data-mood="aurora"] {
-      --bg: #111425;
-      --accent: #f7f8fa;
-      --violet: #f7f8fa;
-      --glow: rgba(222, 230, 242, 0.18);
-    }
-
-    body[data-mood="morning"] {
-      --bg: #171820;
-      --accent: #f4f1e9;
-      --violet: #f4f1e9;
-      --glow: rgba(235, 230, 220, 0.16);
-    }
-
-    h1, h2, h3, p {
-      margin-top: 0;
-    }
-
-    h1, h2, h3 {
-      font-family: 'DM Serif Display', serif;
-      font-weight: 400;
-      letter-spacing: -0.025em;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    button {
-      font: inherit;
-      color: inherit;
-      cursor: pointer;
-    }
-
-    .wrap {
-      width: min(1160px, calc(100% - 40px));
-      margin: auto;
-    }
-
-    /* ==========================================================================
-       2. ВЕРХНЯЯ НАВИГАЦИЯ (TOPBAR)
-       ========================================================================== */
-    .topbar {
-      position: fixed;
-      z-index: 20;
-      top: 14px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: min(1160px, calc(100% - 28px));
-      padding: 10px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      background: rgba(18, 19, 31, 0.57);
-      backdrop-filter: blur(20px);
-      box-shadow: 0 12px 42px #0003;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-    }
-
-    .brand img {
-      display: block;
-      width: 118px;
-      height: auto;
-      max-height: 46px;
-      object-fit: contain;
-    }
-
-    .nav {
-      display: flex;
-      align-items: center;
-      gap: 22px;
-      font-size: 12px;
-      color: #e6e4ea;
-    }
-
-    .nav a:hover {
-      color: var(--accent);
-    }
-
-    .mood {
-      background: #ffffff0c;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 8px 10px;
-      font-size: 11px;
-      max-width: 155px;
-    }
-
-    /* ==========================================================================
-       3. КНОПКИ И ОБЩИЕ ЭЛЕМЕНТЫ
-       ========================================================================== */
-    .book-mini,
-    .btn {
-      border: 0;
-      border-radius: 99px;
-      background: var(--accent);
-      color: #17131a;
-      padding: 12px 18px;
-      font-weight: 700;
-      font-size: 13px;
-      transition: 0.2s;
-      box-shadow: 0 8px 28px var(--glow);
-    }
-
-    .book-mini:hover,
-    .btn:hover {
-      transform: translateY(-2px);
-      filter: brightness(1.07);
-    }
-
-    .btn-outline {
-      background: #ffffff12;
-      color: white;
-      border: 1px solid #ffffff50;
-      border-radius: 99px;
-      padding: 11px 18px;
-      font-size: 13px;
-      backdrop-filter: blur(8px);
-    }
-
-    .pill {
-      border-radius: 99px;
-      padding: 6px 10px;
-      background: #ffffff12;
-      color: var(--accent);
-      font-size: 10px;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-    }
-
-    .kicker {
-      font-size: 11px;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--accent);
-      font-weight: 700;
-      margin-bottom: 12px;
-    }
-
-    .section {
-      padding: 108px 0;
-    }
-
-    .section-head {
-      max-width: 690px;
-      margin-bottom: 38px;
-    }
-
-    .section h2 {
-      font-size: clamp(34px, 5vw, 58px);
-      line-height: 1.03;
-      margin-bottom: 15px;
-    }
-
-    .lead {
-      font-size: 16px;
-      color: var(--muted);
-      max-width: 650px;
-    }
-
-    /* ==========================================================================
-       4. ПЕРВЫЙ ЭКРАН (HERO) И КАРТОЧКА ТАЙМЕРА
-       ========================================================================== */
-    .hero {
-      min-height: 810px;
-      height: 100svh;
-      max-height: 980px;
-      position: relative;
-      display: flex;
-      align-items: flex-end;
-      overflow: hidden;
-      background-image:
-        linear-gradient(180deg, #08091245 0%, #08091224 36%, #0c0d17c2 73%, #10121d 100%),
-        var(--hero);
-      background-size: cover;
-      background-position: center 44%;
-    }
-
-    .hero:after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(ellipse at 69% 25%, transparent 10%, #090b1640 80%);
-      pointer-events: none;
-    }
-
-    .hero-inner {
-      position: relative;
-      z-index: 1;
-      padding: 150px 0 70px;
-      display: grid;
-      grid-template-columns: 1.25fr 0.75fr;
-      gap: 36px;
-      align-items: end;
-    }
-
-    .eyebrow {
-      font-size: 11px;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--accent);
-      font-weight: 700;
-    }
-
-    .hero h1 {
-      margin: 17px 0 19px;
-      max-width: 780px;
-      line-height: 1.08;
-    }
-
-    .hero-main {
-      display: block;
-      font-size: clamp(56px, 7vw, 82px);
-      line-height: 0.98;
-      color: var(--accent);
-    }
-
-    .hero-sub {
-      display: block;
-      margin-top: 14px;
-      font: 400 clamp(25px, 3vw, 39px)/1.16 Onest, sans-serif;
-      letter-spacing: -0.035em;
-      max-width: 720px;
-    }
-
-    .hero-copy {
-      max-width: 650px;
-      color: #e1deeb;
-      font-size: 15px;
-      line-height: 1.65;
-    }
-
-    .hero-actions {
-      display: flex;
-      gap: 12px;
-      align-items: center;
-      margin-top: 27px;
-    }
-
-    .hero-card {
-      background: rgba(20, 21, 33, 0.55);
-      backdrop-filter: blur(20px);
-      border: 1px solid #ffffff2e;
-      border-radius: 24px;
-      padding: 24px;
-      box-shadow: 0 22px 80px #0004;
-    }
-
-    .card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      color: #d9d6e0;
-      font-size: 12px;
-    }
-
-    .countdown {
-      display: flex;
-      gap: 10px;
-      margin: 23px 0;
-    }
-
-    .unit {
-      flex: 1;
-      text-align: center;
-      padding: 11px 5px;
-      background: #ffffff0a;
-      border: 1px solid #ffffff15;
-      border-radius: 14px;
-    }
-
-    .unit strong {
-      display: block;
-      font: 700 28px Onest;
-    }
-
-    .unit small {
-      font-size: 9px;
-      text-transform: uppercase;
-      color: #bbb8c4;
-      letter-spacing: 0.1em;
-    }
-
-    .price-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: end;
-      border-top: 1px solid #ffffff1c;
-      padding-top: 18px;
-    }
-
-    .price-row small {
-      display: block;
-      color: #c8c4d0;
-      font-size: 11px;
-    }
-
-    .price {
-      font: 800 30px Onest;
-      letter-spacing: -0.04em;
-    }
-
-    /* ==========================================================================
-       5. ГАЛЕРЕЯ (ХИБИНЫ В КАДРЕ)
-       ========================================================================== */
-    .gallery-section {
-      padding-top: 55px;
-    }
-
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 12px;
-    }
-
-    .gallery-item {
-      margin: 0;
-      min-width: 0;
-    }
-
-    .gallery-item img {
-      display: block;
-      width: 100%;
-      aspect-ratio: 4 / 5;
-      object-fit: cover;
-      border-radius: 18px;
-      background: #1b1d2b;
-    }
-
-    .gallery-item figcaption {
-      padding: 12px 3px 0;
-    }
-
-    .gallery-item strong {
-      display: block;
-      font: 400 18px 'DM Serif Display', serif;
-      margin-bottom: 5px;
-    }
-
-    .gallery-item span {
-      display: block;
-      font-size: 11px;
-      line-height: 1.5;
-      color: var(--muted);
-    }
-
-    /* ==========================================================================
-       6. ВЕЧЕРНЯЯ ПРОГРАММА FLORA (БАННЕР)
-       ========================================================================== */
-    .evening-section {
-      padding: 75px 0;
-      background: linear-gradient(100deg, #202132, #161823);
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
-    }
-
-    .evening-layout {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 70px;
-      align-items: center;
-    }
-
-    .evening-layout h2 {
-      font-size: clamp(40px, 5vw, 62px);
-      margin: 0;
-    }
-
-    .evening-copy {
-      max-width: 550px;
-    }
-
-    .evening-copy p {
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    .evening-copy .evening-lead {
-      font-size: 20px;
-      line-height: 1.45;
-      color: var(--ink);
-      font-family: 'DM Serif Display', serif;
-    }
-
-    .evening-copy .btn-outline {
-      display: inline-block;
-      margin-top: 4px;
-    }
-
-    /* ==========================================================================
-       7. О ПОЕЗДКЕ, ПРЕИМУЩЕСТВА И КУРОРТ BIGWOOD
-       ========================================================================== */
-    .intro {
-      display: grid;
-      grid-template-columns: 0.75fr 1.25fr;
-      gap: 60px;
-      align-items: start;
-    }
-
-    .theses {
-      display: grid;
-      gap: 13px;
-    }
-
-    .thesis {
-      padding: 18px;
-      border-top: 1px solid var(--line);
-      display: grid;
-      grid-template-columns: 40px 1fr;
-      gap: 16px;
-    }
-
-    .num {
-      font: 600 12px Onest;
-      color: var(--accent);
-      padding-top: 4px;
-    }
-
-    .thesis p {
-      margin: 0;
-      color: #dddbe4;
-      font-size: 15px;
-    }
-
-    .benefits {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 13px;
-      max-width: 960px;
-      margin: 38px auto 0;
-    }
-
-    .benefit,
-    .activity,
-    .price-card,
-    .info-card {
-      border: 1px solid var(--line);
-      background: var(--panel);
-      border-radius: 20px;
-      padding: 22px;
-    }
-
-    .benefit .icon,
-    .activity .icon {
-      font: 600 11px Onest;
-      letter-spacing: 0.12em;
-      color: var(--accent);
-      margin-bottom: 18px;
-      width: 34px;
-      height: 34px;
-      border: 1px solid var(--line);
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-    }
-
-    .benefit h3 {
-      font-size: 15px;
-      margin-bottom: 7px;
-    }
-
-    .benefit p,
-    .activity p,
-    .info-card p {
-      font-size: 12px;
-      color: var(--muted);
-      margin: 0;
-    }
-
-    .trip-strip {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 22px 25px;
-      border-radius: 20px;
-      background: linear-gradient(100deg, #28243a, #191b2a);
-      border: 1px solid var(--line);
-      margin-bottom: 48px;
-    }
-
-    .trip-date {
-      font: 700 23px Onest;
-    }
-
-    .trip-tag {
-      color: var(--accent);
-      font-size: 11px;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-    }
-
-    .resort {
-      display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      gap: 35px;
-      align-items: center;
-    }
-
-    .resort h2 {
-      font-size: clamp(38px, 5vw, 62px);
-    }
-
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-    }
-
-    .stat {
-      padding: 21px;
-      border-radius: 18px;
-      border: 1px solid var(--line);
-      background: var(--panel);
-    }
-
-    .stat strong {
-      font: 700 34px Onest;
-      display: block;
-      color: var(--accent);
-    }
-
-    .stat span {
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .resort-info { display: grid; gap: 22px; }
-    .resort-info .stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-    .logistics-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 14px; }
-    .logistics-card { padding: 22px; border: 1px solid var(--line); border-radius: 20px; background: var(--panel); }
-    .logistics-card h3 { font-size: 22px; margin: 0 0 15px; }
-    .trip-timeline { display: flex; align-items: center; gap: 8px; margin: 17px 0; }
-    .trip-timeline div { flex: 0 0 auto; }
-    .trip-timeline time { display: block; color: var(--accent); font: 700 13px Onest, sans-serif; margin-bottom: 3px; }
-    .trip-timeline span { display: block; color: var(--muted); font-size: 10px; line-height: 1.35; }
-    .trip-timeline i { height: 1px; flex: 1 1 18px; min-width: 12px; background: var(--line); }
-    .logistics-note { color: var(--muted); font-size: 12px; line-height: 1.55; margin: 0 0 12px; }
-    .logistics-card .stay-features { margin: 17px 0; }
-    .travel-options { gap: 8px; }
-    .travel-option { padding: 12px; }
-    .travel-option p { font-size: 11px; }
-
-    .tabs {
-      display: flex;
-      gap: 8px;
-      margin: 24px 0 14px;
-    }
-
-    .tab {
-      border: 1px solid var(--line);
-      background: transparent;
-      border-radius: 99px;
-      padding: 10px 16px;
-      color: var(--muted);
-      font-size: 12px;
-    }
-
-    .tab.active {
-      background: var(--accent);
-      color: #17131a;
-      border-color: var(--accent);
-      font-weight: 700;
-    }
-
-    .tab-panel {
-      padding: 23px 25px;
-      border: 1px solid var(--line);
-      background: var(--panel);
-      border-radius: 20px;
-      min-height: 118px;
-    }
-
-    .tab-panel h3 {
-      font-size: 18px;
-      margin-bottom: 8px;
-    }
-
-    .tab-panel p {
-      color: var(--muted);
-      font-size: 13px;
-      margin-bottom: 0;
-    }
-
-    .tab-panel .stay-copy { margin-bottom: 16px; }
-
-    .stay-features {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px 14px;
-      margin: 0;
-      padding: 0;
-      list-style: none;
-    }
-
-    .stay-features li {
-      color: #dedce5;
-      font-size: 12px;
-    }
-
-    .stay-features li::before {
-      content: "—";
-      color: var(--accent);
-      margin-right: 8px;
-    }
-
-    .route-line {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      margin-bottom: 16px;
-      color: var(--ink);
-      font: 600 12px Onest, sans-serif;
-    }
-
-    .route-line i {
-      flex: 1;
-      min-width: 16px;
-      height: 1px;
-      background: var(--line);
-    }
-
-    .travel-options {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-    }
-
-    .travel-option {
-      padding: 14px;
-      border-radius: 14px;
-      background: #ffffff08;
-    }
-
-    .travel-option h4 {
-      margin: 0 0 7px;
-      font: 600 13px Onest, sans-serif;
-      color: var(--accent);
-    }
-
-    .travel-option p {
-      margin: 0;
-      font-size: 11px;
-      line-height: 1.55;
-    }
-
-    .travel-note {
-      display: block;
-      margin-top: 12px;
-      color: var(--muted);
-      font-size: 11px;
-      line-height: 1.5;
-    }
-
-    .daily-rhythm {
-      margin-top: 25px;
-      padding: 19px 22px;
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      background: var(--panel);
-    }
-
-    .daily-rhythm h3 {
-      margin-bottom: 14px;
-      font-size: 19px;
-    }
-
-    .rhythm-steps {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 12px;
-    }
-
-    .rhythm-step time {
-      display: block;
-      margin-bottom: 5px;
-      color: var(--accent);
-      font: 700 16px Onest, sans-serif;
-    }
-
-    .rhythm-step span {
-      color: var(--muted);
-      font-size: 11px;
-      line-height: 1.45;
-    }
-
-    .team-section {
-      background: linear-gradient(115deg, #1d1e2c, #151621);
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
-    }
-
-    .team-layout {
-      display: grid;
-      grid-template-columns: minmax(0, 760px);
-      justify-content: center;
-      gap: 24px;
-      text-align: center;
-    }
-
-    .team-layout .kicker,
-    .team-layout h2,
-    .team-layout .team-story {
-      text-align: center;
-      max-width: 760px;
-      margin-left: auto;
-      margin-right: auto;
-    }
-
-    .team-layout .social-links {
-      justify-content: center;
-    }
-
-    .team-story {
-      color: var(--muted);
-      font-size: 14px;
-      line-height: 1.75;
-    }
-
-    .team-proof {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin: 21px 0;
-    }
-
-    .proof-item {
-      padding: 13px 16px;
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      background: #ffffff08;
-    }
-
-    .proof-item strong {
-      display: block;
-      font: 700 23px Onest, sans-serif;
-      color: var(--accent);
-    }
-
-    .proof-item span {
-      color: var(--muted);
-      font-size: 10px;
-    }
-
-    .social-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 9px;
-    }
-
-    .social-links a {
-      display: inline-flex;
-      align-items: center;
-      min-height: 42px;
-      padding: 10px 15px;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      font-size: 12px;
-      transition: background 0.2s, border-color 0.2s;
-    }
-
-    .social-links a:hover {
-      background: #ffffff12;
-      border-color: #ffffff45;
-    }
-
-    /* ==========================================================================
-       8. АКТИВНОСТИ И РАСПИСАНИЕ ПО ДНЯМ
-       ========================================================================== */
-    .activities {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 13px;
-    }
-
-    .activity {
-      min-height: 212px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .activity:after {
-      content: "";
-      position: absolute;
-      width: 160px;
-      height: 160px;
-      border-radius: 50%;
-      background: var(--glow);
-      filter: blur(30px);
-      right: -65px;
-      bottom: -70px;
-    }
-
-    .activity h3 {
-      font-size: 17px;
-      margin-bottom: 8px;
-    }
-
-    .schedule {
-      display: grid;
-      grid-template-columns: 0.72fr 1.28fr;
-      gap: 48px;
-    }
-
-    .day-list {
-      display: grid;
-      gap: 9px;
-    }
-
-    .day {
-      border: 1px solid var(--line);
-      background: var(--panel);
-      border-radius: 16px;
-      overflow: hidden;
-    }
-
-    .day button {
-      width: 100%;
-      border: 0;
-      background: transparent;
-      text-align: left;
-      padding: 17px 18px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .day button strong {
-      font: 700 14px Onest;
-    }
-
-    .day button span {
-      font-size: 11px;
-      color: var(--accent);
-    }
-
-    .day-detail {
-      display: none;
-      color: var(--muted);
-      font-size: 13px;
-      padding: 0 18px 18px;
-    }
-
-    .day.open .day-detail {
-      display: block;
-    }
-
-    .day.open {
-      background: #ffffff0c;
-    }
-
-    /* ==========================================================================
-       9. ЧЕК-ЛИСТ В ДОРОГУ
-       ========================================================================== */
-    .checklist {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .check {
-      display: flex;
-      gap: 11px;
-      align-items: center;
-      padding: 13px;
-      border-radius: 13px;
-      background: var(--panel);
-      border: 1px solid var(--line);
-      font-size: 12px;
-      color: #dedce5;
-      cursor: pointer;
-    }
-
-    .check input {
-      accent-color: #f4f1e9;
-      width: 16px;
-      height: 16px;
-    }
-
-    .progress {
-      margin: 18px 0 0;
-      color: var(--muted);
-      font-size: 12px;
-    }
-
-    .progress b {
-      color: var(--accent);
-    }
-
-    /* ==========================================================================
-       10. СТОИМОСТЬ, ВОЛНЫ БРОНИРОВАНИЯ И СОСТАВ ПАКЕТА
-       ========================================================================== */
-    .pricing {
-      background: linear-gradient(180deg, transparent, #151522 18%, #151522 82%, transparent);
-    }
-
-    .price-cards {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-    }
-
-    .price-card {
-      padding: 24px;
-      position: relative;
-    }
-
-    .price-card.current {
-      border-color: var(--accent);
-      background: linear-gradient(145deg, #292537, #191a27);
-    }
-
-    .price-card .wave {
-      font-size: 10px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--accent);
-    }
-
-    .price-card h3 {
-      font-size: 19px;
-      margin: 10px 0;
-    }
-
-    .price-card .amount {
-      font: 800 32px Onest;
-      letter-spacing: -0.04em;
-    }
-
-    .price-card p {
-      color: var(--muted);
-      font-size: 12px;
-      margin: 10px 0 0;
-    }
-
-    .own-way {
-      margin-top: 18px;
-      padding: 22px 25px;
-      border-radius: 20px;
-      border: 1px solid #c0b4ff44;
-      background: #a18eff0c;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 20px;
-    }
-
-    .own-way h3 {
-      font-size: 17px;
-      margin: 0 0 4px;
-    }
-
-    .own-way p {
-      font-size: 12px;
-      color: var(--muted);
-      margin: 0;
-    }
-
-    .includes {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-      margin-top: 24px;
-    }
-
-    .include-box {
-      border: 1px solid var(--line);
-      background: var(--panel);
-      border-radius: 20px;
-      padding: 24px;
-    }
-
-    .include-box h3 {
-      font-size: 16px;
-    }
-
-    .include-box ul {
-      padding: 0;
-      list-style: none;
-      margin: 14px 0 0;
-      display: grid;
-      gap: 9px;
-    }
-
-    .include-box li {
-      color: #dedce5;
-      font-size: 13px;
-    }
-
-    .include-box li:before {
-      content: '↗';
-      color: var(--accent);
-      margin-right: 9px;
-    }
-
-    .faq-section { padding-top: 38px; }
-    .faq-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 14px; }
-    .faq-item { border: 1px solid var(--line); border-radius: 16px; background: var(--panel); padding: 0 18px; }
-    .faq-item summary { list-style: none; cursor: pointer; padding: 17px 24px 17px 0; position: relative; font: 600 14px Onest, sans-serif; }
-    .faq-item summary::-webkit-details-marker { display: none; }
-    .faq-item summary::after { content: "+"; position: absolute; right: 0; top: 14px; color: var(--accent); font-size: 20px; }
-    .faq-item[open] summary::after { content: "−"; }
-    .faq-item p { color: var(--muted); font-size: 12px; line-height: 1.6; margin: 0 0 17px; }
-
-    /* ==========================================================================
-       11. ФИНАЛЬНЫЙ ПРИЗЫВ (CTA) И ФУТЕР
-       ========================================================================== */
-    .cta {
-      padding: 80px 35px;
-      text-align: center;
-      border: 1px solid var(--line);
-      border-radius: 28px;
-      background: radial-gradient(ellipse at 50% 0%, var(--glow), transparent 60%), #ffffff08;
-    }
-
-    .cta h2 {
-      max-width: 690px;
-      margin: 0 auto 14px;
-    }
-
-    .cta p {
-      color: var(--muted);
-      max-width: 560px;
-      margin: 0 auto 24px;
-    }
-
-    .foot {
-      padding: 35px 0;
-      color: #9694a0;
-      font-size: 11px;
-      display: flex;
-      justify-content: space-between;
-      border-top: 1px solid var(--line);
-      margin-top: 70px;
-    }
-
-    /* ==========================================================================
-       12. МОДАЛЬНОЕ ОКНО ЗАЯВКИ И УВЕДОМЛЕНИЕ (TOAST)
-       ========================================================================== */
-    .modal-back {
-      position: fixed;
-      z-index: 40;
-      inset: 0;
-      background: #080912bd;
-      backdrop-filter: blur(12px);
-      display: none;
-      place-items: center;
-      padding: 20px;
-    }
-
-    .modal-back.open {
-      display: grid;
-    }
-
-    .modal {
-      width: min(480px, 100%);
-      background: #1b1c29;
-      border: 1px solid var(--line);
-      border-radius: 24px;
-      padding: 27px;
-      position: relative;
-      box-shadow: 0 24px 100px #0008;
-    }
-
-    .modal h2 {
-      font-size: 28px;
-      margin: 0 0 8px;
-    }
-
-    .modal p {
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    .close {
-      position: absolute;
-      right: 17px;
-      top: 15px;
-      border: 0;
-      background: #ffffff12;
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      font-size: 18px;
-    }
-
-    .field {
-      display: grid;
-      gap: 6px;
-      margin: 14px 0;
-    }
-
-    .field label {
-      font-size: 11px;
-      color: #c9c6d0;
-    }
-
-    .field input,
-    .field select {
-      width: 100%;
-      padding: 12px 13px;
-      background: #11121c;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      color: white;
-      font: inherit;
-    }
-
-    .copybox {
-      font-size: 12px;
-      color: #d6d3df;
-      background: #11121c;
-      border: 1px solid var(--line);
-      padding: 14px;
-      border-radius: 12px;
-      margin: 16px 0;
-      line-height: 1.6;
-    }
-
-    .modal .btn {
-      width: 100%;
-    }
-
-    .telegram-direct { display: block; margin-top: 10px; text-align: center; }
-
-    .toast {
-      position: fixed;
-      z-index: 55;
-      bottom: 22px;
-      left: 50%;
-      transform: translate(-50%, 20px);
-      opacity: 0;
-      pointer-events: none;
-      background: #eee5d7;
-      color: #1b1720;
-      padding: 12px 17px;
-      border-radius: 99px;
-      font-size: 12px;
-      transition: 0.25s;
-    }
-
-    .toast.show {
-      opacity: 1;
-      transform: translate(-50%, 0);
-    }
-
-    /* ==========================================================================
-       13. АДАПТИВНАЯ ВЁРСТКА (ПЛАНШЕТЫ И СМАРТФОНЫ)
-       ========================================================================== */
-    @media (max-width: 850px) {
-      .nav {
-        display: none;
-      }
-
-      .hero-inner {
-        grid-template-columns: 1fr;
-        gap: 25px;
-        padding-bottom: 42px;
-      }
-
-      .hero {
-        min-height: 900px;
-        height: auto;
-      }
-
-      .hero-card {
-        max-width: 480px;
-      }
-
-      .intro,
-      .resort,
-      .schedule,
-      .team-layout {
-        grid-template-columns: 1fr;
-        gap: 26px;
-      }
-
-      .benefits,
-      .activities {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .gallery-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-      }
-
-      .evening-layout {
-        grid-template-columns: 1fr 1fr;
-        gap: 28px;
-      }
-
-      .section {
-        padding: 78px 0;
-      }
-
-      .resort {
-        gap: 20px;
-      }
-
-      .logistics-grid { grid-template-columns: 1fr; }
-      .resort-info .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-
-    @media (max-width: 560px) {
-      .wrap {
-        width: min(100% - 28px, 1160px);
-      }
-
-      .topbar {
-        top: 8px;
-        width: calc(100% - 16px);
-        padding: 8px 9px;
-      }
-
-      .mood {
-        max-width: 132px;
-        padding: 7px;
-        font-size: 10px;
-      }
-
-      .book-mini {
-        padding: 10px 12px;
-        font-size: 11px;
-      }
-
-      .hero {
-        min-height: 870px;
-        background-position: 58% center;
-      }
-
-      .hero-inner {
-        padding: 128px 0 30px;
-      }
-
-      .hero-main {
-        font-size: clamp(48px, 14vw, 66px);
-      }
-
-      .hero-sub {
-        font-size: clamp(23px, 7vw, 31px);
-      }
-
-      .hero-copy {
-        font-size: 14px;
-      }
-
-      .hero-actions {
-        flex-wrap: wrap;
-      }
-
-      .hero-card {
-        padding: 18px;
-      }
-
-      .countdown {
-        gap: 6px;
-      }
-
-      .unit strong {
-        font-size: 22px;
-      }
-
-      .trip-strip {
-        align-items: flex-start;
-        gap: 12px;
-        flex-direction: column;
-      }
-
-      .benefits,
-      .activities,
-      .price-cards,
-      .includes {
-        grid-template-columns: 1fr 1fr;
-      }
-
-      .gallery-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 17px;
-      }
-
-      .evening-layout {
-        grid-template-columns: 1fr;
-        gap: 18px;
-      }
-
-      .travel-options,
-      .stay-features {
-        grid-template-columns: 1fr;
-      }
-
-      .trip-timeline { gap: 5px; }
-      .trip-timeline span { font-size: 9px; }
-      .logistics-card { padding: 17px; }
-
-      .rhythm-steps {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-
-      .faq-list { grid-template-columns: 1fr; }
-
-      .benefit,
-      .activity {
-        padding: 16px;
-      }
-
-      .activity {
-        min-height: 190px;
-      }
-
-      .stats {
-        gap: 8px;
-      }
-
-      .stat {
-        padding: 15px;
-      }
-
-      .stat strong {
-        font-size: 28px;
-      }
-
-      .checklist {
-        grid-template-columns: 1fr;
-      }
-
-      .own-way {
-        align-items: flex-start;
-        flex-direction: column;
-      }
-
-      .price-cards {
-        gap: 8px;
-      }
-
-      .price-card {
-        padding: 17px 13px;
-      }
-
-      .price-card .amount {
-        font-size: 24px;
-      }
-
-      .price-card h3 {
-        font-size: 15px;
-      }
-
-      .price-card p {
-        font-size: 11px;
-      }
-
-      .include-box {
-        padding: 17px;
-      }
-
-      .section h2 {
-        font-size: 38px;
-      }
-
-      .foot {
-        gap: 14px;
-        flex-direction: column;
-      }
-    }
-  </style>
+  <meta name="theme-color" content="#101523">
+  <title>Выезд в Хибины · 24–29 января 2027</title>
+  <meta name="description" content="Едем из Петербурга в Хибины. Два дня на склонах, вечеринки и мастер-классы по диджеингу от WZDQ. От 33 900 ₽ с проездом, проживанием и завтраками.">
+  <meta property="og:title" content="Выезд в Хибины · 24–29 января 2027">
+  <meta property="og:description" content="Из Петербурга в Кировск. Днём катаемся, вечером собираемся на вечеринках и мастер-классах по диджеингу от WZDQ.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:image" content="khibiny-hero.png">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="preload" href="khibiny-hero.png" as="image">
+  <link rel="preload" href="fonts/onest.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="trip.js" defer></script>
 </head>
-
-<body data-mood="sunset">
-
-  <!-- ========================================================================
-       ШАПКА САЙТА (TOPBAR)
-       ======================================================================== -->
-  <header class="topbar">
-    <a class="brand" href="#top" aria-label="FLORA — на главную">
-      <img src="flora-logo.png" alt="FLORA">
-    </a>
-    <nav class="nav">
-      <a href="#trip">О поездке</a>
-      <a href="#program">Программа</a>
-      <a href="#about-flora">О FLORA</a>
-      <a href="#price">Стоимость</a>
-    </nav>
-    <button class="book-mini" data-book>Забронировать</button>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v18m-7-7 7 7 7-7"/></symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14m0-14L5 19"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
+    <symbol id="waves" viewBox="0 0 36 24"><path d="M2 10v4m4-8v12m4-15v18m4-13v8m4-11v14m4-17v20m4-14v8m4-11v14m4-9v4"/></symbol>
+  </svg>
+  <header id="header">
+    <div class="wrap bar">
+      <a class="brand" href="#top" aria-label="WZDQ, в начало"><img src="wzdq-mountains.svg?v=massif" width="640" height="224" alt="WZDQ"></a>
+      <nav id="nav" aria-label="Навигация">
+        <a href="#about-wzdq">Обо мне</a>
+        <a href="#trip">О поездке</a>
+        <a href="#program">Программа</a>
+        <a href="#price">Стоимость</a>
+        <a href="#faq">Вопросы</a>
+      </nav>
+      <div class="bar-actions">
+        <button class="btn small" data-book>Оставить заявку <svg aria-hidden="true"><use href="#out"/></svg></button>
+        <button class="menu" aria-label="Меню" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
+      </div>
+    </div>
   </header>
 
   <main id="top">
-
-    <!-- ======================================================================
-         1. ПЕРВЫЙ ЭКРАН (HERO) И ТАЙМЕР ОБРАТНОГО ОТСЧЁТА
-         ====================================================================== -->
-    <section class="hero">
+    <section class="hero" aria-labelledby="heading">
       <div class="wrap hero-inner">
-        <div>
-          <div class="eyebrow">24–29 января 2027 · Санкт-Петербург → Кировск</div>
-          <h1><span class="hero-main">Хибины с FLORA</span><span class="hero-sub">С 24 по 29 января 2027 · Санкт-Петербург → Кировск</span></h1>
-          <p class="hero-copy">Вечеринки FLORA, активности, выступление хора прямо на горе — и всё это в сопровождении полярной ночи и северного сияния.</p>
+        <div class="hero-text">
+          <div class="eyebrow"><span>24–29 января 2027</span><i></i><span>Санкт-Петербург <svg aria-hidden="true"><use href="#arrow"/></svg> Кировск</span></div>
+          <h1 id="heading">Выезд <span>в Хибины</span></h1>
+          <p>Два полных дня на лыжах и сноубордах. После катания — вечеринки и мастер-классы.</p>
           <div class="hero-actions">
-            <a class="btn" href="#price">Посмотреть цены · от 33 900 ₽</a>
-            <a class="btn-outline" href="#trip">Узнать о поездке ↓</a>
+            <button class="btn" data-book>Хочу поехать <svg aria-hidden="true"><use href="#out"/></svg></button>
+            <a class="price-link" href="#price">от 33 900 ₽ <span>за человека</span></a>
           </div>
+          <a class="hero-includes" href="#price">Включены проезд, три ночи в Кировске, завтраки и активности по программе.</a>
         </div>
-
-        <aside class="hero-card">
-          <div class="card-top">
-            <span>До выезда из Петербурга</span>
-            <span class="pill">24 января · 22:00 МСК</span>
-          </div>
-          <div class="countdown" id="countdown">
-            <div class="unit"><strong>—</strong><small>дней</small></div>
-            <div class="unit"><strong>—</strong><small>часов</small></div>
-            <div class="unit"><strong>—</strong><small>минут</small></div>
-            <div class="unit"><strong>—</strong><small>секунд</small></div>
-          </div>
-          <div class="price-row">
-            <div>
-              <small>Стартовая цена</small>
-              <div class="price">от 33 900 ₽</div>
-            </div>
-            <button class="book-mini" data-book>Узнать наличие</button>
+        <aside class="clock" aria-label="Обратный отсчёт">
+          <div class="clock-title"><span id="clock-label">До выезда</span><time datetime="2027-01-24T22:00:00+03:00">24 янв. · около 22:00 МСК</time></div>
+          <div id="countdown" role="timer" aria-label="Осталось до выезда">
+            <div><b>—</b><small>дней</small></div>
+            <div><b>—</b><small>часов</small></div>
+            <div><b>—</b><small>минут</small></div>
+            <div><b>—</b><small>секунд</small></div>
           </div>
         </aside>
       </div>
-    </section>
-
-    <!-- ======================================================================
-         2. ФОТОГАЛЕРЕЯ (ХИБИНЫ В КАДРЕ)
-         ====================================================================== -->
-    <section class="section gallery-section" aria-labelledby="gallery-title">
-      <div class="wrap">
-        <div class="section-head">
-          <div class="kicker">Хибины в кадре</div>
-          <h2 id="gallery-title">Дни в снегу. Ночи под северным небом.</h2>
-          <p class="lead">Пять настроений поездки — от первого света на склоне до огней Кировска и северного сияния.</p>
-        </div>
-
-        <div class="gallery-grid">
-          <figure class="gallery-item">
-            <img src="photos/sunrise.jpg" alt="Сноубордист встречает рассвет над зимними горами" loading="lazy">
-            <figcaption>
-              <strong>Утро</strong>
-              <span>Тишина, снег и рассвет над Хибинами.</span>
-            </figcaption>
-          </figure>
-          <figure class="gallery-item">
-            <img src="photos/evening-slope.jpg" alt="Подъёмник и заснеженный склон на закате" loading="lazy">
-            <figcaption>
-              <strong>Последний спуск</strong>
-              <span>Горный вечер в огнях — и впереди ещё целая ночь.</span>
-            </figcaption>
-          </figure>
-          <figure class="gallery-item">
-            <img src="photos/plateau-dusk.jpg" alt="Панорамный комплекс на горе в зимних сумерках" loading="lazy">
-            <figcaption>
-              <strong>Плато на закате</strong>
-              <span>Горная панорама и мягкий свет над долиной.</span>
-            </figcaption>
-          </figure>
-          <figure class="gallery-item">
-            <img src="photos/kirovsk-twilight.jpg" alt="Кировск в сумерках под розовым небом" loading="lazy">
-            <figcaption>
-              <strong>Кировск в сумерках</strong>
-              <span>Когда в долине зажигаются огни, наша программа продолжается.</span>
-            </figcaption>
-          </figure>
-          <figure class="gallery-item">
-            <img src="photos/aurora.jpg" alt="Северное сияние над заснеженным склоном и огнями долины" loading="lazy">
-            <figcaption>
-              <strong>Северное сияние</strong>
-              <span>Попробуем поймать его вместе — всё зависит от погоды и неба.</span>
-            </figcaption>
-          </figure>        </div>
+      <div class="wrap hero-foot">
+        <a href="#about-wzdq"><svg aria-hidden="true"><use href="#down"/></svg> Давай знакомиться</a>
+        <span><svg aria-hidden="true"><use href="#pin"/></svg> Кировск, Мурманская область</span>
       </div>
     </section>
 
-    <!-- ======================================================================
-         3. ВЕЧЕРА FLORA (ВЫДЕЛЕННЫЙ БЛОК)
-         ====================================================================== -->
-    <section class="section evening-section">
-      <div class="wrap evening-layout">
+    <section class="wrap section host" id="about-wzdq">
+      <div class="host-copy">
+        <div class="label">Кто едет с тобой</div>
+        <h2>Привет, я Вася<span class="dot">.</span></h2>
+        <p>Я диджей и продюсер из Петербурга. Выступаю под псевдонимом WZDQ. Зову в Хибины тех, кто любит и первый спуск по свежему снегу, и последний трек на танцполе.</p>
+        <p>Вечеринки готовим с друзьями. Если ты умеешь играть, тоже сможешь встать за пульт. А ещё я проведу несколько мастер-классов для диджеев.</p>
+        <div class="profile">
+          <img src="photos/wzdq.jpg" alt="Вася Вездекью" width="72" height="72" loading="lazy">
+          <div><b>Вася Вездекью · WZDQ</b>
+            <div class="links"><a href="https://t.me/wzdq_music" target="_blank" rel="noopener noreferrer">Telegram</a><a href="https://soundcloud.com/wezdeque" target="_blank" rel="noopener noreferrer">SoundCloud</a><a href="https://vk.ru/wzdqmusic" target="_blank" rel="noopener noreferrer">VK</a></div>
+          </div>
+        </div>
+      </div>
+      <a class="live" href="https://vkvideo.ru/video-171743290_456239056?t=11s" target="_blank" rel="noopener noreferrer" aria-label="Смотреть сет WZDQ в Домбае на VK Видео">
+        <img src="photos/dombay.jpg" alt="WZDQ играет сет на склоне в Домбае" width="1206" height="677" loading="lazy">
+        <span class="play"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m6 3 11 7-11 7Z"/></svg></span>
+        <span class="set-caption"><span><svg aria-hidden="true"><use href="#waves"/></svg> WZDQ · Сет в Домбае</span><svg aria-hidden="true"><use href="#out"/></svg></span>
+      </a>
+    </section>
+
+    <section class="wrap gallery" aria-labelledby="gallery-title">
+      <div class="label">Кировск в кадре</div>
+      <h2 id="gallery-title">От рассвета до сияния</h2>
+      <div class="gallery-grid">
+        <figure><img src="photos/sunrise.jpg" alt="Сноубордист смотрит на рассвет над зимним лесом" loading="lazy"><figcaption>Утро</figcaption></figure>
+        <figure><img src="photos/evening-slope.jpg" alt="Кресла подъёмника в лучах заходящего солнца" loading="lazy"><figcaption>Последний спуск</figcaption></figure>
+        <figure><img src="photos/plateau-dusk.jpg" alt="Стеклянная ротонда на вершине горы" loading="lazy"><figcaption>«Плато» на закате</figcaption></figure>
+        <figure><img src="photos/kirovsk-twilight.jpg" alt="Огни города в заснеженной долине" loading="lazy"><figcaption>Кировск в сумерках</figcaption></figure>
+        <figure><img src="photos/aurora.jpg" alt="Зелёные полосы северного сияния над трассой" loading="lazy"><figcaption>Северное сияние</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="section wrap trip" id="trip">
+      <div class="label">О поездке</div>
+      <h2>Как всё устроено</h2>
+      <div class="trip-grid">
+        <article>
+          <span class="overline">01 / Дорога</span>
+          <h3>Ночь в автобусе</h3>
+          <p>24 января около 22:00 по Москве выезжаем из Петербурга на туристическом автобусе. Точное время сообщу ближе к поездке. Едем своей компанией, так что за 16–18 часов в пути успеем познакомиться.</p>
+          <p><button class="inline" data-book data-own>Узнать цену без автобуса <svg aria-hidden="true"><use href="#out"/></svg></button></p>
+        </article>
+        <article>
+          <span class="overline">02 / Проживание</span>
+          <h3>Три ночи в Кировске</h3>
+          <p>С 25 по 28 января будем жить по 2–3 человека. Ищу отель или апартаменты со своим санузлом, Wi-Fi и местом для сушки снаряжения.</p>
+          <p>Завтраки включены. Как только наберём группу, расскажу, где остановимся.</p>
+        </article>
+        <article>
+          <span class="overline">03 / Катание</span>
+          <h3>Два полных дня в горах</h3>
+          <p>26 и 27 января катаемся на Большом Вудъявре. Здесь больше 30 км трасс — от пологих зелёных до сложных чёрных. На курорте есть прокат лыж и сноубордов. При желании можно покататься и на других курортах Хибин.</p>
+          <p><a class="inline" href="https://bigwood.ru/map/" target="_blank" rel="noopener noreferrer">Карта трасс BigWood <svg aria-hidden="true"><use href="#out"/></svg></a></p>
+        </article>
+      </div>
+    </section>
+
+    <section class="block" id="program">
+      <div class="wrap section">
+        <div class="split">
+          <div class="side">
+            <div class="label">Предварительный план</div>
+            <h2>По дням</h2>
+            <div class="dj-program">
+              <h3><svg aria-hidden="true"><use href="#waves"/></svg> Для диджеев</h3>
+              <p>На мастер-классах покажу свои фишки. Разберём, как и когда их использовать в сете, и попробуем приёмы посложнее. Все три дня будем знакомиться, общаться и делиться опытом.</p>
+            </div>
+            <p>За неделю до выезда скину в чат расписание вечеринок и мастер-классов.</p>
+          </div>
+          <div class="accordion days">
+            <details open>
+              <summary><time datetime="2027-01-24">24 янв. · вс</time>Из Петербурга на север</summary>
+              <p>Вечером грузим вещи и снаряжение в автобус. Около 22:00 выезжаем в Кировск. В чате напишу, где и во сколько встречаемся.</p>
+            </details>
+            <details>
+              <summary><time datetime="2027-01-25">25 янв. · пн</time>Знакомимся с Кировском</summary>
+              <p>Заселяемся, отдыхаем после дороги. Вечером собираемся всей компанией и договариваемся, кто с кем завтра катается.</p>
+            </details>
+            <details>
+              <summary><time datetime="2027-01-26">26 янв. · вт</time>Катание и первая вечеринка</summary>
+              <p>После завтрака едем на Большой Вудъявр. Каждый катается в своём темпе, а вечером встречаемся на танцполе. За пультом — диджеи из нашей компании.</p>
+            </details>
+            <details>
+              <summary><time datetime="2027-01-27">27 янв. · ср</time>Горы и прощальная вечеринка</summary>
+              <p>Между спусками заглянем на «Плато» полюбоваться горами. Вечером танцуем, а если повезёт, выйдем ловить северное сияние.</p>
+            </details>
+            <details>
+              <summary><time datetime="2027-01-28">28 янв. · чт</time>Обратная дорога</summary>
+              <p>Завтракаем, собираем вещи и выезжаем из Кировска. Ночь проводим в автобусе.</p>
+            </details>
+            <details>
+              <summary><time datetime="2027-01-29">29 янв. · пт</time>Возвращение в Петербург</summary>
+              <p>Если дальше едешь на поезде или летишь на самолёте, напиши мне перед покупкой билетов. Вместе прикинем, сколько времени оставить на пересадку.</p>
+            </details>
+          </div>
+        </div>
+        <div class="rhythm">
+          <h3>Примерный распорядок дня</h3>
+          <div class="hours">
+            <div><time>09:00</time>Завтрак</div>
+            <div><time>10:00</time>Выезд в горы</div>
+            <div><time>17:00</time>Возвращение и отдых</div>
+            <div><time>20:00</time>Вечерняя программа</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="price">
+      <div class="label">Три волны бронирования</div>
+      <h2>Сколько стоит поездка</h2>
+      <p class="lead">Чем раньше бронируешь, тем дешевле поездка. Программа для всех одна. Цены указаны за человека.</p>
+      <div class="tiers">
+        <article>
+          <div class="wave">Первая волна</div>
+          <h3>33 900 ₽</h3>
+          <p>Первые 12 мест</p>
+          <button data-book data-rate="33 900 ₽" class="btn outline">Есть места? <svg aria-hidden="true"><use href="#out"/></svg></button>
+        </article>
+        <article>
+          <div class="wave">Вторая волна</div>
+          <h3>36 900 ₽</h3>
+          <p>Следующие 16 мест</p>
+          <button data-book data-rate="36 900 ₽" class="btn outline">Есть места? <svg aria-hidden="true"><use href="#out"/></svg></button>
+        </article>
+        <article>
+          <div class="wave">Третья волна</div>
+          <h3>42 900 ₽</h3>
+          <p>Ещё 8 мест</p>
+          <button data-book data-rate="42 900 ₽" class="btn outline">Есть места? <svg aria-hidden="true"><use href="#out"/></svg></button>
+        </article>
+      </div>
+      <p class="capacity">В трёх волнах — 36 мест. Всего в группе будет до 45 человек. Условия для дополнительных мест обсудим в личке.</p>
+      <div class="included">
         <div>
-          <div class="kicker">После катания</div>
-          <h2>Эта поездка с FLORA<br>точно запомнится.</h2>
-        </div>
-        <div class="evening-copy">
-          <p class="evening-lead">Вас ждут вечеринки и выступление хора на горе, активности от нашей команды, весёлые вечера и незабываемые впечатления. Подробную программу поездки с таймингами отправим за неделю до поездки.</p>
-          <a class="btn-outline" href="#program">Смотреть программу ↓</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ======================================================================
-         4. О ПОЕЗДКЕ, ПРЕИМУЩЕСТВА И КУРОРТ BIGWOOD
-         ====================================================================== -->
-    <section class="section" id="trip">
-      <div class="wrap">
-        <div class="intro">
-          <div class="section-head">
-            <div class="kicker">Не просто поездка</div>
-            <h2>Север, который останется с тобой.</h2>
-            <p class="lead">Катание на склонах, прогулки по Кировску и отдельная музыкальная программа по вечерам.</p>
-          </div>
-
-          <div class="theses">
-            <div class="thesis">
-              <div class="num">01</div>
-              <p>Едем одной компанией FLORA — знакомиться, смеяться и разделять впечатления.</p>
-            </div>
-            <div class="thesis">
-              <div class="num">02</div>
-              <p>После катания собираемся вместе на программу FLORA.</p>
-            </div>
-            <div class="thesis">
-              <div class="num">03</div>
-              <p>Можно ехать с нами из Петербурга или добраться самостоятельно — подскажем варианты.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="benefits">
-          <article class="benefit">
-            <div class="icon">01</div>
-            <h3>Хибины рядом</h3>
-            <p>Кировск и горы — в центре зимнего маршрута.</p>
-          </article>
-          <article class="benefit">
-            <div class="icon">02</div>
-            <h3>Уже всё собрано</h3>
-            <p>Проживание, завтраки и дорога туда и обратно включены.</p>
-          </article>
-          <article class="benefit">
-            <div class="icon">03</div>
-            <h3>Своя атмосфера</h3>
-            <p>Живой звук, встречи и музыка после катания.</p>
-          </article>
-        </div>
-
-        <!-- Курорт Большой Вудъявр / BigWood -->
-        <div class="section-head" style="margin-top:90px">
-          <div class="kicker">Куда отправляемся</div>
-          <h2>Большой Вудъявр / BigWood</h2>
-          <p class="lead">Горнолыжный курорт в Кировске — горные панорамы, длинный сезон и трассы для разного уровня катания.</p>
-        </div>
-
-        <div class="trip-strip">
-          <div>
-            <div class="trip-tag">Наши даты</div>
-            <div class="trip-date">24 – 29 января 2027</div>
-          </div>
-          <div class="pill">Сезон 26/27</div>
-        </div>
-
-        <div class="resort-info">
-          <div class="stats">
-            <div class="stat"><strong>35 км</strong><span>трасс</span></div>
-            <div class="stat"><strong>1060 м</strong><span>высота вершины</span></div>
-            <div class="stat"><strong>10</strong><span>подъёмников</span></div>
-            <div class="stat"><strong>28</strong><span>трасс</span></div>
-          </div>
-
-          <div class="logistics-grid">
-            <article class="logistics-card">
-              <div class="kicker">Организованная дорога</div>
-              <h3>Санкт-Петербург → Кировск → Санкт-Петербург</h3>
-              <div class="trip-timeline" aria-label="Маршрут: 24 января выезд из Санкт-Петербурга, 25 января прибытие в Кировск, 28 января выезд обратно, 29 января прибытие в Санкт-Петербург">
-                <div><time>24 янв</time><span>выезд<br>из Петербурга</span></div><i></i>
-                <div><time>25 янв</time><span>прибытие<br>в Кировск</span></div><i></i>
-                <div><time>28 янв</time><span>выезд<br>обратно</span></div><i></i>
-                <div><time>29 янв</time><span>Петербург</span></div>
-              </div>
-              <p class="logistics-note">Едем туристическим автобусом из Петербурга своей компанией: дорога станет частью общего путешествия. Можно также добраться самостоятельно — напишите нам, и мы сориентируем по стоимости.</p>
-            </article>
-
-            <article class="logistics-card">
-              <div class="kicker">Проживание и завтраки</div>
-              <h3>База в Кировске рядом со склонами</h3>
-              <p class="logistics-note">Уютный отель или апартаменты в Кировске. Конкретное место проживания определим после набора группы.</p>
-              <ul class="stay-features">
-                <li>Размещение по 2–3 человека</li>
-                <li>Свой санузел и Wi‑Fi</li>
-                <li>Зона для сушки лыж, сноубордов и ботинок</li>
-                <li>Завтраки включены</li>
-              </ul>
-              
-            </article>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ======================================================================
-         5. ПРОГРАММА, АКТИВНОСТИ И РАСПИСАНИЕ ПО ДНЯМ
-         ====================================================================== -->
-    <section class="section" id="program" style="padding-top:30px">
-      <div class="wrap">
-        <div class="section-head">
-          <div class="kicker">Предварительный план</div>
-          <h2>Днём — горы. Вечером — FLORA.</h2>
-          <p class="lead">Вечерняя программа включает вечеринки FLORA, музыкальные мастер-классы и камерный концерт хора на вершине. Точный тайминг каждого вечера отправим в закрытый чат участников за неделю до выезда.</p>
-        </div>
-
-        <div class="activities">
-          <article class="activity">
-            <div class="icon">01</div>
-            <h3>Хор прямо на горе</h3>
-            <p>Особенное выступление среди заснеженных вершин — один из главных моментов поездки.</p>
-          </article>
-          <article class="activity">
-            <div class="icon">02</div>
-            <h3>Вечеринки FLORA</h3>
-            <p>Музыка, танцы и мастер-классы с резидентами FLORA после дня на склоне.</p>
-          </article>
-          <article class="activity">
-            <div class="icon">03</div>
-            <h3>Северное сияние</h3>
-            <p>Будем следить за небом и выбираться на поиски, если позволят погода и условия.</p>
-          </article>
-          <article class="activity">
-            <div class="icon">04</div>
-            <h3>«Плато» и BigWood</h3>
-            <p>Панорамные виды, горнолыжные склоны и время для своих открытий.</p>
-          </article>
-        </div>
-
-        <div class="schedule" style="margin-top:80px">
-          <div>
-            <div class="kicker">Предварительный план</div>
-            <h2>Дни в Хибинах</h2>
-            <p class="lead">Ниже — план поездки по дням и примерный ритм горного дня. Тайминг вечеров придёт в закрытый чат за неделю до выезда.</p>
-          </div>
-
-          <div class="day-list">
-            <div class="day open">
-              <button><strong>24 января · воскресенье</strong><span>Выезд из Петербурга +</span></button>
-              <div class="day-detail">Выезд из Санкт-Петербурга. Точное место сбора и инструкция по дороге будут в чате участников за неделю до поездки.</div>
-            </div>
-            <div class="day">
-              <button><strong>25 января · понедельник</strong><span>Прибытие в Кировск +</span></button>
-              <div class="day-detail">Прибытие, заселение и спокойный вечер после дороги. Завтраки включены; остальное питание — самостоятельно.</div>
-            </div>
-            <div class="day">
-              <button><strong>26–27 января</strong><span>Горы и программа +</span></button>
-              <div class="day-detail">Дни для катания, активностей и программы FLORA. Катание на BigWood, свободное время и вечерняя программа FLORA.</div>
-            </div>
-            <div class="day">
-              <button><strong>28 января · четверг</strong><span>Выезд домой +</span></button>
-              <div class="day-detail">Выезжаем из Кировска обратно в Петербург.</div>
-            </div>
-            <div class="day">
-              <button><strong>29 января · пятница</strong><span>Прибытие в Петербург +</span></button>
-              <div class="day-detail">Возвращаемся в Санкт-Петербург.</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="daily-rhythm">
-          <h3>Примерный ритм дня на склоне</h3>
-          <div class="rhythm-steps">
-            <div class="rhythm-step"><time>09:00</time><span>Завтрак</span></div>
-            <div class="rhythm-step"><time>10:00</time><span>Выезд в горы</span></div>
-            <div class="rhythm-step"><time>17:00</time><span>Возвращение и отдых</span></div>
-            <div class="rhythm-step"><time>20:00</time><span>Активности и программа FLORA</span></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ======================================================================
-         6. КТО ДЕЛАЕТ ПОЕЗДКУ
-         ====================================================================== -->
-    <section class="section team-section" id="about-flora">
-      <div class="wrap team-layout">
-        <div>
-          <div class="kicker">Кто делает поездку</div>
-          <h2>FLORA — музыка, люди и совместные впечатления.</h2>
-          <p class="team-story">FLORA объединяет людей вокруг музыки и совместного творчества. В Хибинах мы создадим пространство для знакомств, музыки и общих впечатлений.</p>
+          <h3>Что включено в стоимость</h3>
+          <ul><li>Проезд на автобусе из Петербурга в Кировск и обратно</li><li>Три ночи в Кировске</li><li>Завтраки</li><li>Вечеринки и мастер-классы по диджеингу</li></ul>
         </div>
         <div>
-          <div class="social-links" aria-label="Социальные сети FLORA">
-            <a href="https://www.instagram.com/flora.music.and.you/" target="_blank" rel="noopener noreferrer">Instagram FLORA</a>
-            <a href="https://t.me/+fs_xFnnFjTc5MmE6" target="_blank" rel="noopener noreferrer">Telegram-чат</a>
-          </div>
+          <h3>Что оплачивается отдельно</h3>
+          <ul><li><a class="inline" href="https://bigwood.ru/ski-pass/" target="_blank" rel="noopener noreferrer">Ски-пасс</a>, <a class="inline" href="https://bigwood.ru/rental-new/" target="_blank" rel="noopener noreferrer">прокат</a> и <a class="inline" href="https://bigwood.ru/instructors/" target="_blank" rel="noopener noreferrer">занятия с инструктором</a></li><li>Обеды, ужины и перекусы</li><li>Дополнительные активности по желанию</li><li>Личные расходы</li></ul>
         </div>
+      </div>
+      <div class="own">
+        <div><h3>Едешь своим ходом?</h3><p>Встретимся 25 января в Кировске. Напиши мне, и я рассчитаю стоимость без автобуса.</p></div>
+        <button data-book data-own class="btn outline">Узнать цену <svg aria-hidden="true"><use href="#out"/></svg></button>
       </div>
     </section>
 
-
-    <!-- ======================================================================
-         7. СТОИМОСТЬ, ВОЛНЫ БРОНИРОВАНИЯ И ЧТО ВХОДИТ
-         ====================================================================== -->
-    <section class="section pricing" id="price">
-      <div class="wrap">
-        <div class="section-head">
-          <div class="kicker">Бронирование открыто</div>
-          <h2>Чем раньше —<br>тем ниже цена.</h2>
-          <p class="lead">Стоимость растёт по мере заполнения мест. Опубликованные цены рассчитаны на 36 участников: 12 мест по 33 900 ₽, 16 по 36 900 ₽ и 8 по 42 900 ₽. Группа может быть до 45 человек; условия для дополнительных мест подтвердит организатор.</p>
-        </div>
-
-        <div class="price-cards">
-          <article class="price-card">
-            <div class="wave">1-я волна · 12 мест</div>
-            <h3>Первые 12 мест</h3>
-            <div class="amount">33 900 ₽</div>
-            <p>Стартовый тариф. Наличие уточняйте у организатора.</p>
-            <button class="book-mini" style="margin-top:20px" data-book data-wave="1-я волна · 33 900 ₽">Уточнить места</button>
-          </article>
-
-          <article class="price-card">
-            <div class="wave">2-я волна · 16 мест</div>
-            <h3>Следующие 16 мест</h3>
-            <div class="amount">36 900 ₽</div>
-            <p>Тариф включится после заполнения первой волны.</p>
-            <button class="book-mini" style="margin-top:20px" data-book data-wave="2-я волна · 36 900 ₽">Уточнить места</button>
-          </article>
-
-          <article class="price-card">
-            <div class="wave">3-я волна · 8 мест</div>
-            <h3>Последние 8 мест</h3>
-            <div class="amount">42 900 ₽</div>
-            <p>Последний из опубликованных тарифов.</p>
-            <button class="book-mini" style="margin-top:20px" data-book data-wave="3-я волна · 42 900 ₽">Уточнить места</button>
-          </article>
-        </div>
-
-        <div class="own-way">
-          <div>
-            <h3>Хочешь добраться своим ходом?</h3>
-            <p>Напиши нам — сориентируем по стоимости и деталям самостоятельной дороги.</p>
-          </div>
-          <button class="btn-outline" data-book>Уточнить варианты</button>
-        </div>
-
-        <div class="includes">
-          <div class="include-box">
-            <h3>Что включено в стоимость</h3>
-            <ul>
-              <li>Дорога туда и обратно</li>
-              <li>Проживание</li>
-              <li>Завтраки</li>
-              <li>Развлекательная программа FLORA</li>
-            </ul>
-          </div>
-
-          <div class="include-box">
-            <h3>Оплачивается отдельно</h3>
-            <ul>
-              <li>Ски-пассы</li>
-              <li>Питание, кроме завтраков</li>
-              <li>Активности и личные расходы</li>
-            </ul>
-          </div>
-        </div>
+    <section class="section wrap split questions" id="faq">
+      <div class="side">
+        <div class="label">Перед бронированием</div>
+        <h2>Частые вопросы</h2>
+        <p>Хочешь что-то уточнить? <a class="inline" href="https://t.me/wezdeque" target="_blank" rel="noopener noreferrer">Напиши мне в Telegram</a>.</p>
+      </div>
+      <div class="accordion">
+        <details><summary>Нужно ли быть диджеем, чтобы поехать?</summary><p>Нет, на вечеринки зовём всех. На мастер-классы приходи, если уже играешь или просто хочешь попробовать.</p></details>
+        <details><summary>Можно поехать одному?</summary><p>Конечно! С кем кататься, решим в первый вечер. Если есть пожелания по расселению, напиши мне, когда будешь бронировать место.</p></details>
+        <details><summary>Что делать, если я не катаюсь?</summary><p>Днём можешь погулять по Кировску, заглянуть в кафе, а вечером присоединиться к нам. Если захочешь встать на лыжи или сноуборд, учти расходы на прокат, ски-пасс и занятие с инструктором.</p></details>
+        <details><summary>Можно взять свои лыжи или сноуборд?</summary><p>Да, снаряжение поедет в багажном отделении автобуса. Только напиши мне при бронировании, что берёшь с собой.</p></details>
+        <details><summary>Увидим ли мы северное сияние?</summary><p>Тут как повезёт с облачностью и солнечной активностью. Я буду следить за прогнозом. Если появится шанс, напишу в чат.</p></details>
+        <details><summary>Как забронировать место?</summary><p>Нажми «Оставить заявку» и отправь мне готовое сообщение в Telegram. Я подтвержу наличие мест и цену, пришлю условия и реквизиты ИП. После полной предоплаты закреплю место за тобой.</p></details>
+        <details><summary>А если к 5 января 2027 года группа не наберётся?</summary><p>Я отменю поездку и верну тебе всю сумму.</p></details>
+        <details><summary>Сколько мне вернут, если я передумаю?</summary>
+          <p>Напиши мне в Telegram, что не сможешь поехать. Сумма возврата зависит от даты твоего сообщения.</p>
+          <dl class="refunds">
+            <div><dt>По 25 декабря 2026 включительно</dt><dd>100%</dd></div>
+            <div><dt>26 декабря 2026 — 9 января 2027</dt><dd>70%</dd></div>
+            <div><dt>10–17 января 2027</dt><dd>50%</dd></div>
+            <div><dt>С 18 января 2027</dt><dd>30%</dd></div>
+          </dl>
+          <p>Если подтверждённые расходы по твоей брони меньше удержания по таблице, верну разницу. Если расходов нет, верну всю сумму.</p>
+        </details>
       </div>
     </section>
 
-    <!-- ======================================================================
-         8. ЧАСТЫЕ ВОПРОСЫ
-         ====================================================================== -->
-    <section class="section faq-section" id="faq">
-      <div class="wrap">
-        <div class="section-head">
-          <div class="kicker">Перед бронированием</div>
-          <h2>Коротко о важном.</h2>
-        </div>
-        <div class="faq-list">
-          <details class="faq-item"><summary>Что входит в стоимость?</summary><p>Организованная дорога туда и обратно, проживание, завтраки и программа FLORA. Ски-пассы, остальное питание, активности и личные расходы оплачиваются отдельно.</p></details>
-          <details class="faq-item"><summary>Какой транспорт будет?</summary><p>Едем туристическим автобусом своей компанией из Санкт-Петербурга. Можно также добраться самостоятельно — напишите организатору, чтобы узнать стоимость.</p></details>
-          <details class="faq-item"><summary>Где будем жить?</summary><p>Планируем отель или апартаменты в Кировске, размещение по 2–3 человека и зону для сушки экипировки. Конкретное место проживания определим после набора группы.</p></details>
-          <details class="faq-item"><summary>Как зафиксировать место?</summary><p>Напишите организатору: он подтвердит свободное место и актуальный тариф. Условия оплаты и возврата вы получите до перевода.</p></details>
-          <details class="faq-item"><summary>Как проходит оплата?</summary><p>Оплата принимается официально через ИП организатора. После подтверждения места и цены организатор пришлёт реквизиты. Для бронирования нужна 100% предоплата.</p></details>
-          <details class="faq-item"><summary>Что будет, если поездка отменится?</summary><p>Если к 5 января 2027 года группа не наберётся и поездка будет отменена, мы вернём все внесённые деньги полностью.</p></details>
-          <details class="faq-item"><summary>Какой возврат, если участник отменит поездку?</summary><p>При личной отмене применяется следующая шкала возврата: до 25 декабря 2026 включительно — 100%; с 26 декабря по 9 января — 70%; с 10 по 17 января — 50%; с 18 января — 30%. Удержание не превышает фактически понесённые и документально подтверждённые расходы; если они меньше, разницу возвращаем.</p></details>
-          <details class="faq-item"><summary>Северное сияние точно будет?</summary><p>Нет, сияние зависит от солнечной активности и погоды. Мы будем следить за прогнозом и при подходящих условиях организуем выезд на поиски.</p></details>
-          <details class="faq-item"><summary>Как узнать, какая ценовая волна действует?</summary><p>У каждой волны ограниченное количество мест. Напишите организатору — он подтвердит остаток и цену до предоплаты.</p></details>
-        </div>
+    <section class="wrap ending">
+      <div class="final-call">
+        <div class="label">24–29 января 2027</div>
+        <h2>Едешь со мной?</h2>
+        <p>Напиши, сколько мест тебе нужно и как планируешь добраться. Отвечу лично в Telegram.</p>
+        <button data-book class="btn">Оставить заявку <svg aria-hidden="true"><use href="#out"/></svg></button>
       </div>
     </section>
-
-    <!-- ======================================================================
-         9. ФИНАЛЬНЫЙ ПРИЗЫВ (CTA) И ФУТЕР
-         ====================================================================== -->
-    <section class="section" style="padding-top:12px">
-      <div class="wrap">
-        <div class="cta">
-          <div class="kicker">Предоплата 100%</div>
-          <h2>Поехали за зимой?</h2>
-          <p>Оставь заявку — мы свяжемся с тобой и расскажем о поездке.</p>
-          <button class="btn" data-book>Оставить заявку</button>
-        </div>
-
-        <footer class="foot">
-          <span>FLORA · Хибины, 24–29 января 2027</span>
-          <span><a href="privacy.html">Политика конфиденциальности</a> · <a href="offer.html">Оферта</a></span>
-          <span>Вопросы о поездке — <a href="https://t.me/wezdeque" target="_blank" rel="noopener noreferrer">напрямую организатору</a>.</span>
-        </footer>
-      </div>
-    </section>
-
   </main>
+  <footer class="wrap">
+    <a class="brand" href="#top" aria-label="WZDQ, в начало"><img src="wzdq-mountains.svg?v=massif" width="640" height="224" alt="WZDQ"></a>
+    <a href="privacy.html">Политика конфиденциальности</a>
+    <a href="offer.html">Оферта</a>
+    <a href="https://t.me/wezdeque" target="_blank" rel="noopener noreferrer">@wezdeque <svg aria-hidden="true"><use href="#out"/></svg></a>
+  </footer>
 
-  <!-- ========================================================================
-       10. МОДАЛЬНОЕ ОКНО ЗАЯВКИ И ВСПЛЫВАЮЩЕЕ УВЕДОМЛЕНИЕ
-       ======================================================================== -->
-  <div class="modal-back" id="modal">
-    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-      <button class="close" id="close" aria-label="Закрыть">×</button>
-      <div class="kicker">FLORA trip · Хибины</div>
-      <h2 id="modal-title">Оставить заявку</h2>
-      <p>Организатор подтвердит свободное место и актуальную цену. Место фиксируется после 100% предоплаты.</p>
-
-      <div class="field">
-        <label for="name">Как тебя зовут?</label>
-        <input id="name" placeholder="Имя">
+  <dialog id="booking" aria-labelledby="modal-title">
+    <div class="modal">
+      <button id="close-modal" class="close" aria-label="Закрыть"><svg aria-hidden="true"><use href="#close"/></svg></button>
+      <div class="label">Выезд в Хибины · 24–29 января 2027</div>
+      <h2 id="modal-title">Заявка на поездку</h2>
+      <p>Когда получу заявку, подтвержу наличие мест и цену. Для брони нужна предоплата в размере 100%.</p>
+      <div class="fields">
+        <label>Имя <span>(по желанию)</span><input id="name" autocomplete="given-name" maxlength="60" placeholder="Как тебя зовут?"></label>
+        <label>Сколько мест?
+          <select id="people" aria-label="Количество мест"></select>
+        </label>
       </div>
-
-      <div class="field">
-        <label for="travel">Как планируешь ехать?</label>
-        <select id="travel">
-          <option>С группой из Санкт-Петербурга</option>
-          <option>Своим ходом — хочу узнать стоимость</option>
-        </select>
+      <label>Как поедешь?
+        <select id="travel"><option value="bus">На автобусе из Петербурга</option><option value="own">Своим ходом до Кировска</option></select>
+      </label>
+      <div id="request-text"></div>
+      <div class="modal-actions">
+        <a class="btn" target="_blank" href="https://t.me/wezdeque" rel="noopener noreferrer" id="send">Открыть Telegram <svg aria-hidden="true"><use href="#out"/></svg></a>
+        <button class="btn outline" id="copy">Скопировать текст</button>
       </div>
-
-      <div class="copybox" id="request-text">
-        Привет! Хочу забронировать место в поездке FLORA в Хибины 24–29 января 2027. Подтверди, пожалуйста, свободное место, актуальную цену и пришли реквизиты для официальной оплаты через ИП.
-      </div>
-
-      <button class="btn" id="copy">Скопировать заявку</button>
-      <a class="btn-outline telegram-direct" href="https://t.me/wezdeque" target="_blank" rel="noopener noreferrer">Написать организатору в Telegram</a>
+      <div id="notice" role="status">Чтобы я получил заявку, нажми «Отправить» в чате с @wezdeque.</div>
+      <div class="legal-links"><a href="privacy.html" target="_blank" rel="noopener">Политика конфиденциальности</a><a href="offer.html" target="_blank" rel="noopener">Оферта</a></div>
     </div>
-  </div>
-
-  <div class="toast" id="toast">Заявка скопирована</div>
-
-  <!-- ========================================================================
-       11. СКРИПТЫ ИНТЕРАКТИВНОСТИ
-       ======================================================================== -->
-  <script>
-    // 1. Таймер обратного отсчёта до 24 января 2027 (22:00 МСК)
-    const target = new Date('2027-01-24T22:00:00+03:00');
-    const countdownEl = document.querySelector('#countdown');
-
-    function tick() {
-      const diff = Math.max(0, target - Date.now());
-      const vals = [
-        Math.floor(diff / 86400000),
-        Math.floor(diff / 3600000) % 24,
-        Math.floor(diff / 60000) % 60,
-        Math.floor(diff / 1000) % 60
-      ];
-      const labels = ['дней', 'часов', 'минут', 'секунд'];
-
-      countdownEl.innerHTML = vals
-        .map((v, i) => `<div class="unit"><strong>${String(v).padStart(2, '0')}</strong><small>${labels[i]}</small></div>`)
-        .join('');
-    }
-    tick();
-    setInterval(tick, 1000);
-
-    // 3. Аккордеон расписания по дням
-    document.querySelectorAll('.day button').forEach(btn => {
-      btn.addEventListener('click', () => {
-        btn.parentElement.classList.toggle('open');
-      });
-    });
-
-    // 4. Чек-лист снаряжения с сохранением в localStorage
-    const checks = [...document.querySelectorAll('#checklist input')];
-    const progressEl = document.querySelector('#progress');
-
-    function updateProgress() {
-      const done = checks.filter(c => c.checked).length;
-      progressEl.textContent = `${done} из ${checks.length}`;
-    }
-
-    checks.forEach((checkbox, i) => {
-      checkbox.checked = localStorage.getItem('flora-check-' + i) === '1';
-      checkbox.addEventListener('change', () => {
-        localStorage.setItem('flora-check-' + i, checkbox.checked ? '1' : '0');
-        updateProgress();
-      });
-    });
-    updateProgress();
-
-    // 5. Модальное окно заявки и копирование текста
-    const modal = document.querySelector('#modal');
-    const nameInput = document.querySelector('#name');
-    const travelSelect = document.querySelector('#travel');
-    const requestText = document.querySelector('#request-text');
-    const toast = document.querySelector('#toast');
-    let selectedWave = '';
-
-    function updateText() {
-      const name = nameInput.value.trim();
-      const travel = travelSelect.value;
-      const travelPart = travel === 'Своим ходом — хочу узнать стоимость'
-        ? 'Планирую добраться своим ходом — подскажи, пожалуйста, стоимость и детали.'
-        : 'Планирую ехать с группой из Санкт-Петербурга.';
-
-      requestText.textContent = `Привет! ${name ? `Меня зовут ${name}. ` : ''}Хочу забронировать место в поездке FLORA в Хибины 24–29 января 2027. ${selectedWave ? `Интересует ${selectedWave}. ` : ''}${travelPart} Подтверди, пожалуйста, свободное место, актуальную цену и пришли реквизиты для официальной оплаты через ИП.`;
-    }
-
-    document.querySelectorAll('[data-book]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        selectedWave = btn.dataset.wave || '';
-        modal.classList.add('open');
-        updateText();
-      });
-    });
-
-    document.querySelector('#close').addEventListener('click', () => {
-      modal.classList.remove('open');
-    });
-
-    modal.addEventListener('click', e => {
-      if (e.target === modal) modal.classList.remove('open');
-    });
-
-    document.addEventListener('keydown', e => {
-      if (e.key === 'Escape') modal.classList.remove('open');
-    });
-
-    nameInput.addEventListener('input', updateText);
-    travelSelect.addEventListener('change', updateText);
-
-    document.querySelector('#copy').addEventListener('click', async () => {
-      updateText();
-      try {
-        await navigator.clipboard.writeText(requestText.textContent);
-      } catch (e) {
-        const range = document.createRange();
-        range.selectNodeContents(requestText);
-        const selection = getSelection();
-        selection.removeAllRanges();
-        selection.addRange(range);
-      }
-      toast.classList.add('show');
-      setTimeout(() => toast.classList.remove('show'), 2200);
-    });
-  </script>
-
+  </dialog>
 </body>
 </html>
